@@ -20,7 +20,7 @@ export default defineConfig({
   reporter: 'html',
 
   use: {
-    baseURL: 'https://www.saucedemo.com',
+    baseURL: 'https://techwithsuresh.lovable.app',
 
     trace: 'on-first-retry',
 
@@ -28,7 +28,7 @@ export default defineConfig({
 
     video: 'retain-on-failure',
 
-    headless: false
+    headless: true
   },
 
   projects: [

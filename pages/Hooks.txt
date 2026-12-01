@@ -1,0 +1,31 @@
+What are Hooks in Playwright ?
+
+1. Before executing a test , we may need to launch a website.
+2. Before every test , we may need to log in.
+3. After executing a test , we may need to capture screenshots.
+4. After all Tests , we  may need to close resources or perform cleanup.
+
+
+Instead of writing the same code repeatedly in every test case , Playwright provides
+a feature is called as Hooks.
+
+Hooks are special functions provides by Playwright Test runner  that allows
+us to execute common setup and cleanup operations at specific stages of test 
+execution
+
+
+Types of Hooks in Playwright:
+
+test.beforeAll() - Executes once before all tests in a describe group.
+
+test.afterAll() - Executes once after all tests in a describe group
+
+test.beforeEach() - Executes every time before test case run
+
+test.afterEach() - Executes every time after test case run
+
+test.skip()
+
+test.fail()
+
+test.describe()

@@ -1,4 +1,5 @@
 import { Page, Locator, expect } from '@playwright/test';
+import { PlaygroundSection } from '../test-data/testData';
 
 export class TestPlaygroundPage {
 
@@ -53,6 +54,40 @@ export class TestPlaygroundPage {
 
         this.dynamicButton =
             page.getByTestId('test-dynamic-button');
+    }
+
+    getByTestId(testId: string): Locator {
+        return this.page.getByTestId(testId);
+    }
+
+    async navigateToPlayground() {
+        await this.page.goto('/test', {
+            waitUntil: 'domcontentloaded'
+        });
+
+        await expect(
+            this.page.getByRole('heading', {
+                name: 'Automation Testing Playground'
+            })
+        ).toBeVisible();
+    }
+
+    async navigateToSection(section: PlaygroundSection) {
+        await this.getByTestId(section.navigationTestId).click();
+
+        await expect(
+            this.getByTestId(section.sectionTestId).getByRole('heading', {
+                level: 2
+            })
+        ).toHaveText(section.title);
+    }
+
+    async fill(testId: string, value: string) {
+        await this.getByTestId(testId).fill(value);
+    }
+
+    async selectOption(testId: string, value: string) {
+        await this.getByTestId(testId).selectOption(value);
     }
 
     async navigateToApplication() {
